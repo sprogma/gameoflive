@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<CodeBlocks_project_file>
+	<FileVersion major="1" minor="6" />
+	<Project>
+		<Option title="GameOfLive" />
+		<Option pch_mode="2" />
+		<Option compiler="gcc" />
+		<Build>
+			<Target title="Windows">
+				<Option platforms="Windows;" />
+				<Option output="bin/Windows/climp" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Windows/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-O2" />
+					<Add option="-Wall" />
+					<Add option="-g -pg --coverage" />
+					<Add option="-g" />
+					<Add option="-mwindows" />
+					<Add option="-DBUILD_DLL" />
+					<Add directory="../../OCL/include" />
+					<Add directory="../../SDL2/x86_64-w64-mingw32/include" />
+				</Compiler>
+				<Linker>
+					<Add option="-g -pg --coverage" />
+					<Add option="-static" />
+					<Add library="user32" />
+					<Add library="comdlg32" />
+					<Add library="../../OCL/bin/OpenCL.dll" />
+					<Add library="../../SDL2/x86_64-w64-mingw32/bin/SDL2.dll" />
+					<Add library="../../SDL2/x86_64-w64-mingw32/bin/SDL2_mixer.dll" />
+					<Add library="../../SDL2/x86_64-w64-mingw32/bin/SDL2_net.dll" />
+					<Add library="../../SDL2/x86_64-w64-mingw32/bin/SDL2_ttf.dll" />
+				</Linker>
+			</Target>
+			<Target title="Linux">
+				<Option platforms="Unix;Mac;" />
+				<Option output="bin/Linux/climp" prefix_auto="1" extension_auto="1" />
+				<Option object_output="obj/Linux/" />
+				<Option type="1" />
+				<Option compiler="gcc" />
+				<Compiler>
+					<Add option="-Wall" />
+					<Add option="-DBUILD_DLL" />
+					<Add option="-g" />
+				</Compiler>
+				<Linker>
+					<Add library="user32" />
+				</Linker>
+			</Target>
+		</Build>
+		<Compiler>
+			<Add directory="source" />
+		</Compiler>
+		<Unit filename="source/game.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game.h" />
+		<Unit filename="source/game_content.h" />
+		<Unit filename="source/game_custom_event.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_draw.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_draw_state.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_file_io.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_local.h" />
+		<Unit filename="source/game_logic.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_saving.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/game_ttf.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/gpgpu.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="source/gpgpu.h" />
+		<Unit filename="source/kernel.cl" />
+		<Unit filename="source/main.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Extensions>
+			<lib_finder disable_auto="1" />
+		</Extensions>
+	</Project>
+</CodeBlocks_project_file>
